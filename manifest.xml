@@ -14,9 +14,9 @@
   <DisplayName DefaultValue="Excel AI Assistant"/>
   <Description DefaultValue="AI-powered formulas, data insights, and data cleaning — powered by Claude."/>
 
-  <IconUrl DefaultValue="https://YOUR_DOMAIN/icon-32.png"/>
+  <IconUrl DefaultValue="https://https://xianyingandrewzeng-jpg.github.io/excel-ai-assistant//icon-32.png"/>
   <HighResolutionIconUrl DefaultValue="https://YOUR_DOMAIN/icon-64.png"/>
-  <SupportUrl DefaultValue="https://YOUR_DOMAIN"/>
+  <SupportUrl DefaultValue="https://https://xianyingandrewzeng-jpg.github.io/excel-ai-assistant/"/>
 
   <AppDomains>
     <AppDomain>https://api.anthropic.com</AppDomain>
@@ -27,7 +27,7 @@
   </Hosts>
 
   <DefaultSettings>
-    <SourceLocation DefaultValue="https://YOUR_DOMAIN/taskpane.html"/>
+    <SourceLocation DefaultValue="https://https://xianyingandrewzeng-jpg.github.io/excel-ai-assistant//taskpane.html"/>
   </DefaultSettings>
 
   <Permissions>ReadWriteDocument</Permissions>
