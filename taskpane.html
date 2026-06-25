@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel AI Assistant</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1.1/hosted/office.js" type="text/javascript"></script>
+  <link href="taskpane.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- API Key Gate (shown when no key stored) -->
+  <div id="apiGate">
+    <div class="gate-content">
+      <span class="gate-logo">✦</span>
+      <h2>Excel AI Assistant</h2>
+      <p>Supercharge your spreadsheets with AI-powered formulas, insights, and data cleaning.</p>
+      <label>Your Anthropic API Key</label>
+      <input type="password" id="gateApiKey" placeholder="sk-ant-api03-...">
+      <button id="gateSubmit" class="btn btn-primary">Get Started →</button>
+      <p class="help-text">
+        Get a free key at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a><br>
+        Your key is stored locally — never sent to our servers.
+      </p>
+    </div>
+  </div>
+
+  <!-- Main App (hidden until key is set) -->
+  <div id="app" class="hidden">
+    <header class="header">
+      <div class="header-left">
+        <span class="logo">✦</span>
+        <span class="title">Excel AI</span>
+      </div>
+      <button class="icon-btn" id="settingsBtn" title="Settings">⚙</button>
+    </header>
+
+    <!-- Settings Panel -->
+    <div id="settingsPanel" class="panel hidden">
+      <h3>Settings</h3>
+      <label>Anthropic API Key</label>
+      <input type="password" id="apiKeyInput" placeholder="sk-ant-...">
+      <label>Model</label>
+      <select id="modelSelect">
+        <option value="claude-haiku-4-5-20251001">Haiku 4.5 — Fast &amp; affordable</option>
+        <option value="claude-sonnet-4-6">Sonnet 4.6 — Smarter, more thorough</option>
+      </select>
+      <button id="saveSettings" class="btn btn-primary">Save Settings</button>
+      <p class="help-text">Key is stored in your browser's local storage only.</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="formula">Formula</button>
+      <button class="tab" data-tab="explain">Explain</button>
+      <button class="tab" data-tab="insights">Insights</button>
+      <button class="tab" data-tab="clean">Clean</button>
+    </div>
+
+    <!-- ── Tab: Formula Generator ── -->
+    <div id="tab-formula" class="tab-content active">
+      <p class="tab-desc">Describe what formula you need in plain English. Press Ctrl+Enter to generate.</p>
+      <div class="examples">
+        <span class="ex-label">Examples:</span>
+        <button class="ex-btn" data-text="Sum column B only where column A equals Sales">Sum with condition</button>
+        <button class="ex-btn" data-text="Count unique values in column C">Count unique</button>
+        <button class="ex-btn" data-text="Return the name from column A where column B has the highest value">Lookup max row</button>
+        <button class="ex-btn" data-text="Calculate running total of column D">Running total</button>
+      </div>
+      <textarea id="formulaPrompt" placeholder="e.g. Average Q1 sales where region is North and category is Electronics..." rows="4"></textarea>
+      <button id="generateFormula" class="btn btn-primary">Generate Formula</button>
+      <div id="formulaResult" class="result hidden">
+        <div class="result-header">
+          <span>Generated Formula</span>
+          <div>
+            <button class="small-btn" id="copyFormula">Copy</button>
+            <button class="small-btn primary" id="insertFormula">Insert into Cell</button>
+          </div>
+        </div>
+        <code id="formulaOutput"></code>
+        <p id="formulaExplanation" class="explanation"></p>
+      </div>
+    </div>
+
+    <!-- ── Tab: Formula Explainer ── -->
+    <div id="tab-explain" class="tab-content">
+      <p class="tab-desc">Select any cell containing a formula to get a plain-English explanation.</p>
+      <div class="cell-info">
+        <div><span class="info-label">Cell:</span> <strong id="activeCellAddr">—</strong></div>
+        <div><span class="info-label">Formula:</span> <code id="activeCellFormula">—</code></div>
+      </div>
+      <button id="refreshCell" class="btn btn-secondary">↻ Refresh Selected Cell</button>
+      <button id="explainFormula" class="btn btn-primary">Explain This Formula</button>
+      <div id="explainResult" class="result hidden">
+        <div class="result-header"><span>Explanation</span></div>
+        <p id="explainOutput" class="result-body"></p>
+      </div>
+    </div>
+
+    <!-- ── Tab: Data Insights ── -->
+    <div id="tab-insights" class="tab-content">
+      <p class="tab-desc">Select a data range (up to 500 cells) and get AI-powered analysis and insights.</p>
+      <div class="cell-info">
+        <div><span class="info-label">Selection:</span> <strong id="selectedRange">—</strong></div>
+      </div>
+      <button id="refreshRange" class="btn btn-secondary">↻ Refresh Selection</button>
+      <button id="analyzeData" class="btn btn-primary">Analyze Data</button>
+      <div id="insightsResult" class="result hidden">
+        <div class="result-header"><span>Analysis</span></div>
+        <div id="insightsOutput" class="result-body"></div>
+      </div>
+    </div>
+
+    <!-- ── Tab: Data Cleaner ── -->
+    <div id="tab-clean" class="tab-content">
+      <p class="tab-desc">Select a data range to find quality issues and get specific Excel formulas to fix them.</p>
+      <div class="cell-info">
+        <div><span class="info-label">Selection:</span> <strong id="cleanRange">—</strong></div>
+      </div>
+      <button id="refreshCleanRange" class="btn btn-secondary">↻ Refresh Selection</button>
+      <button id="suggestClean" class="btn btn-primary">Find &amp; Fix Issues</button>
+      <div id="cleanResult" class="result hidden">
+        <div class="result-header"><span>Data Quality Report</span></div>
+        <div id="cleanOutput" class="result-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading overlay (outside #app so it always covers full screen) -->
+  <div id="loading" class="loading hidden">
+    <div class="spinner"></div>
+    <p>AI is thinking…</p>
+  </div>
+
+  <script src="taskpane.js"></script>
+</body>
+</html>

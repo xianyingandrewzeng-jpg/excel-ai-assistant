@@ -1,0 +1,217 @@
+/* ── Reset & Base ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  color: #201f1e;
+  background: #faf9f8;
+  min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+/* ── Header ───────────────────────────────────────────────────── */
+.header {
+  background: #0078d4;
+  color: white;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.header-left { display: flex; align-items: center; gap: 8px; }
+.logo { font-size: 18px; }
+.title { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; }
+.icon-btn {
+  background: none; border: none; color: white;
+  font-size: 17px; cursor: pointer; padding: 4px 7px;
+  border-radius: 4px; line-height: 1;
+}
+.icon-btn:hover { background: rgba(255,255,255,0.2); }
+
+/* ── Settings Panel ───────────────────────────────────────────── */
+.panel {
+  background: white; border-bottom: 1px solid #e1dfdd; padding: 14px 16px;
+}
+.panel h3 { font-size: 13px; font-weight: 600; color: #0078d4; margin-bottom: 10px; }
+.panel label {
+  display: block; font-size: 11px; font-weight: 600; color: #605e5c;
+  text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; margin-top: 10px;
+}
+.panel label:first-of-type { margin-top: 0; }
+
+/* ── Tabs ─────────────────────────────────────────────────────── */
+.tabs {
+  display: flex; border-bottom: 1px solid #e1dfdd; background: white;
+  position: sticky; top: 44px; z-index: 9;
+}
+.tab {
+  flex: 1; padding: 10px 4px; border: none; background: none;
+  cursor: pointer; font-size: 12px; font-weight: 500; color: #605e5c;
+  border-bottom: 2px solid transparent; transition: color 0.15s, border-color 0.15s;
+}
+.tab:hover { color: #0078d4; background: #f3f2f1; }
+.tab.active { color: #0078d4; border-bottom-color: #0078d4; font-weight: 600; }
+
+/* ── Tab Content ──────────────────────────────────────────────── */
+.tab-content { display: none; padding: 14px; }
+.tab-content.active { display: block; }
+.tab-desc { color: #605e5c; font-size: 12px; margin-bottom: 12px; line-height: 1.45; }
+
+/* ── Example Buttons ──────────────────────────────────────────── */
+.examples {
+  margin-bottom: 10px; display: flex; flex-wrap: wrap;
+  gap: 5px; align-items: center;
+}
+.ex-label { font-size: 11px; color: #a19f9d; flex-shrink: 0; }
+.ex-btn {
+  font-size: 11px; padding: 3px 9px;
+  border: 1px solid #c8c6c4; border-radius: 12px;
+  background: white; color: #0078d4; cursor: pointer;
+  transition: all 0.15s; font-family: inherit;
+}
+.ex-btn:hover { background: #deecf9; border-color: #0078d4; }
+
+/* ── Form Inputs ──────────────────────────────────────────────── */
+textarea, input[type="password"], input[type="text"], select {
+  width: 100%; border: 1px solid #c8c6c4; border-radius: 4px;
+  padding: 8px 10px; font-size: 13px; font-family: inherit;
+  background: white; color: #201f1e; margin-bottom: 8px;
+  transition: border-color 0.15s;
+  resize: vertical;
+}
+textarea:focus, input:focus, select:focus {
+  outline: none; border-color: #0078d4;
+  box-shadow: 0 0 0 1px #0078d4 inset;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────── */
+.btn {
+  display: block; width: 100%; padding: 9px 16px;
+  border-radius: 4px; border: 1px solid transparent;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: background 0.15s; font-family: inherit;
+}
+.btn-primary { background: #0078d4; color: white; border-color: #0078d4; }
+.btn-primary:hover { background: #106ebe; }
+.btn-primary:active { background: #005a9e; }
+.btn-secondary {
+  background: white; color: #0078d4; border: 1px solid #0078d4;
+  margin-bottom: 8px;
+}
+.btn-secondary:hover { background: #deecf9; }
+
+.small-btn {
+  padding: 4px 10px; font-size: 11px; font-weight: 500;
+  border-radius: 3px; border: 1px solid #c8c6c4;
+  background: white; cursor: pointer; color: #201f1e;
+  margin-left: 6px; font-family: inherit; transition: background 0.1s;
+}
+.small-btn:hover { background: #f3f2f1; }
+.small-btn.primary {
+  background: #0078d4; color: white; border-color: #0078d4;
+}
+.small-btn.primary:hover { background: #106ebe; }
+
+/* ── Cell Info Box ────────────────────────────────────────────── */
+.cell-info {
+  background: #f3f2f1; border-radius: 4px; padding: 8px 10px;
+  margin-bottom: 10px; font-size: 12px; display: flex;
+  flex-direction: column; gap: 3px;
+}
+.info-label { color: #a19f9d; }
+.cell-info code {
+  font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+  color: #0078d4; font-size: 11px; word-break: break-all;
+}
+
+/* ── Result Card ──────────────────────────────────────────────── */
+.result { margin-top: 12px; border: 1px solid #e1dfdd; border-radius: 6px; overflow: hidden; }
+.result-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 7px 12px; background: #f3f2f1;
+  border-bottom: 1px solid #e1dfdd;
+  font-size: 11px; font-weight: 600; color: #605e5c;
+  text-transform: uppercase; letter-spacing: 0.4px;
+}
+code#formulaOutput {
+  display: block;
+  font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+  font-size: 13px; color: #0078d4; font-weight: 600;
+  padding: 12px; background: white; word-break: break-all;
+}
+.explanation {
+  font-size: 12px; color: #605e5c; padding: 8px 12px;
+  border-top: 1px solid #f3f2f1; background: #faf9f8;
+  line-height: 1.5;
+}
+.result-body {
+  padding: 12px; line-height: 1.65; font-size: 12.5px;
+  background: white; color: #201f1e;
+}
+.result-body h4 {
+  color: #0078d4; font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin-top: 12px; margin-bottom: 5px;
+}
+.result-body h4:first-child { margin-top: 0; }
+.result-body ul { padding-left: 16px; }
+.result-body li { margin-bottom: 4px; }
+.result-body p { margin-bottom: 6px; }
+.result-body code {
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  background: #f3f2f1; padding: 1px 4px; border-radius: 3px;
+  font-size: 11.5px; color: #0078d4;
+}
+
+/* ── Loading Overlay ──────────────────────────────────────────── */
+.loading {
+  position: fixed; inset: 0;
+  background: rgba(250,249,248,0.92);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px; z-index: 200;
+}
+.spinner {
+  width: 34px; height: 34px;
+  border: 3px solid #e1dfdd; border-top-color: #0078d4;
+  border-radius: 50%; animation: spin 0.75s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading p { color: #605e5c; font-size: 13px; }
+
+/* ── API Gate ─────────────────────────────────────────────────── */
+#apiGate {
+  min-height: 100vh; display: flex;
+  align-items: center; justify-content: center; padding: 28px 20px;
+}
+.gate-content { text-align: center; width: 100%; }
+.gate-logo { font-size: 44px; display: block; margin-bottom: 14px; color: #0078d4; }
+.gate-content h2 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.gate-content > p { color: #605e5c; font-size: 12.5px; margin-bottom: 18px; line-height: 1.5; }
+.gate-content label {
+  display: block; text-align: left; font-size: 11px; font-weight: 600;
+  color: #605e5c; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 5px;
+}
+
+.help-text { font-size: 11px; color: #a19f9d; margin-top: 10px; line-height: 1.6; }
+.help-text a { color: #0078d4; text-decoration: none; }
+.help-text a:hover { text-decoration: underline; }
+
+/* ── Toast Notifications ──────────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 16px; left: 12px; right: 12px;
+  padding: 10px 14px; border-radius: 6px; font-size: 12.5px;
+  z-index: 300; line-height: 1.4;
+  animation: slideUp 0.2s ease;
+}
+.toast.error { background: #d13438; color: white; }
+.toast.success { background: #107c10; color: white; }
+.toast.info { background: #0078d4; color: white; }
+@keyframes slideUp {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0);   opacity: 1; }
+}
